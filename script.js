@@ -149,52 +149,75 @@ function displayWorkouts() {
 
         workouts.forEach(function(workout, index) {
             const listItem = document.createElement("li");
+            listItem.className = "workout-card";
 
-            const workoutText = document.createElement("span");
+            // Display the exercise name
+            const exerciseName = document.createElement("h3");
+            exerciseName.className = "workout-name";
+            exerciseName.textContent = workout.exercise;
+
+            // Display workout information
+            const workoutText = document.createElement("p");
+            workoutText.className = "workout-details";
 
             workoutText.textContent =
-                workout.exercise +
-                " | Sets: " + workout.sets +
+                "Sets: " + workout.sets +
                 " | Reps: " + workout.reps +
-                " | Weight: " + workout.weight + " lbs" +
-                " | Date: " + workout.date;
+                " | Weight: " + workout.weight + " lbs";
+
+            // Display the workout date
+            const workoutDate = document.createElement("p");
+            workoutDate.className = "workout-date";
+            workoutDate.textContent = "Date: " + workout.date;
+
+            // Keep both buttons together
+            const buttonContainer = document.createElement("div");
+            buttonContainer.className = "workout-actions";
 
             const editButton = document.createElement("button");
             editButton.textContent = "Edit";
             editButton.type = "button";
+            editButton.className = "edit-button";
 
             editButton.addEventListener("click", function() {
-            editWorkout(index);
+                editWorkout(index);
             });
 
             const deleteButton = document.createElement("button");
             deleteButton.textContent = "Delete";
             deleteButton.type = "button";
+            deleteButton.className = "delete-button";
 
             deleteButton.addEventListener("click", function() {
-            const confirmed = confirm(
-            "Are you sure you want to delete this workout?"
-            );
+                const confirmed = confirm(
+                    "Are you sure you want to delete this workout?"
+                );
 
-            if (!confirmed) {
-            return;
-            }
+                if (!confirmed) {
+                    return;
+                }
 
-            const workouts = getWorkouts();
-            const updatedWorkouts = deleteWorkout(workouts, index);
+                const workouts = getWorkouts();
+                const updatedWorkouts = deleteWorkout(workouts, index);
 
-            saveWorkouts(updatedWorkouts);
-            editingWorkoutIndex = null;
-            displayWorkouts();
- 
-            alert("Workout deleted successfully!");
+                saveWorkouts(updatedWorkouts);
+                editingWorkoutIndex = null;
+                displayWorkouts();
+
+                alert("Workout deleted successfully!");
             });
-    
+
+            // Add both buttons to the same container
+            buttonContainer.appendChild(editButton);
+            buttonContainer.appendChild(deleteButton);
+
+            // Add the workout information to the card
+            listItem.appendChild(exerciseName);
             listItem.appendChild(workoutText);
-            listItem.appendChild(editButton);
-            listItem.appendChild(deleteButton);
+            listItem.appendChild(workoutDate);
+            listItem.appendChild(buttonContainer);
+
             workoutList.appendChild(listItem);
-            
         });
     }
 }

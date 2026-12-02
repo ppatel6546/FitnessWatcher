@@ -102,3 +102,62 @@ footer {
     color: #666;
     padding: 20px;
 }
+
+.workout-card {
+    background-color: #f2f5f4;
+    border-left: 5px solid #205840;
+    border-radius: 8px;
+    padding: 20px;
+    margin-bottom: 15px;
+    overflow-wrap: anywhere;
+}
+
+.workout-name {
+    color: #205840;
+    font-size: 22px;
+    margin: 0 0 12px;
+}
+
+.workout-details {
+    font-size: 16px;
+    margin: 8px 0;
+}
+
+.workout-date {
+    color: #666;
+    font-size: 14px;
+    margin: 8px 0;
+}
+
+.workout-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-top: 15px;
+}
+
+.workout-actions button {
+    width: auto;
+    padding: 10px 20px;
+    margin: 0;
+    border: none;
+    border-radius: 5px;
+    color: white;
+    cursor: pointer;
+}
+
+.workout-actions .edit-button {
+    background-color: #205840;
+}
+
+.workout-actions .edit-button:hover {
+    background-color: #174330;
+}
+
+.workout-actions .delete-button {
+    background-color: #b33a3a;
+}
+
+.workout-actions .delete-button:hover {
+    background-color: #902c2c;
+}
